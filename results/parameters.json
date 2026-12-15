@@ -1,0 +1,7 @@
+{
+  "threshold": 0.9,
+  "gates": {
+    "intensity": 0,
+    "gradient": 0
+  }
+}

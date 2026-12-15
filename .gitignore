@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.xlsx
+tmp/
