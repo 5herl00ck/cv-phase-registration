@@ -58,7 +58,7 @@ def comparison():
                                      median=np.median(rates), maximum=rates.max()))
         all_rows.extend(dict(detector=model, **row) for row in records)
         for color, feature, caption in zip(COLORS, ("none", "intensity", "gradient"),
-                                           ("Без коррекции", "По яркости", "По градиенту")):
+                                           ("Без коррекции", "Яркость", "Градиент")):
             scores = [100 * r["f1"] for r in records if r["feature"] == feature and r["mode"] != "selective"]
             ax.plot(LEVELS, scores, marker="o", markersize=3, color=color, label=caption)
         ax.set_title(label, fontsize=10)
