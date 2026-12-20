@@ -94,7 +94,7 @@ def examples(rows):
         truth = mask[ROI]
         ax = axes[names.index(name)]
         ax[0].imshow(truth, cmap="gray_r", vmin=0, vmax=1, interpolation="nearest")
-        ax[0].set_ylabel(name[:-4].replace("_", " "), fontsize=9)
+        ax[0].set_ylabel(f"Пара {name[5:-4]}", fontsize=9)
         for j, model in enumerate(LABELS, 1):
             if model == "test":
                 # Decode grayscale exactly as in the SSIM experiment.
