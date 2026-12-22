@@ -7,7 +7,7 @@ from experiment import ROI, RESULTS, LEVELS, distance, shift, write_csv
 from neural import MODELS, load_head, encoder, predict
 from report import FIGURES, plt, read_rows, summarize
 
-LABELS = {"test": "SSIM", "mobilenet": "MobileNetV3-Small", "resnet": "ResNet-18"}
+LABELS = {"test": "Индекс сходства", "mobilenet": "MobileNetV3-Small", "resnet": "ResNet-18"}
 COLORS = ("#34465b", "#067967", "#bd500d")
 
 
@@ -67,7 +67,7 @@ def comparison():
         ax.tick_params(labelsize=8)
         ax.grid(axis="y", alpha=0.25)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_ylabel("F1, %", fontsize=9)
+    axes[0].set_ylabel("Коэффициент Дайса, %", fontsize=9)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3,
                fontsize=8, frameon=False)
     fig.savefig(FIGURES / "comparison.png", dpi=320)

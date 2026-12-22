@@ -19,7 +19,7 @@ GRID = SIZE // 8
 MODELS = ("mobilenet", "resnet")
 
 
-def encoder(name):
+def encoder(name, size=SIZE):
     if name == "resnet":
         backbone = models.resnet18(weights="IMAGENET1K_V1")
         layers = list(backbone.children())[:-2]
@@ -33,7 +33,7 @@ def encoder(name):
 
     @torch.no_grad()
     def extract(image):
-        small = cv2.resize(image, (SIZE, SIZE), interpolation=cv2.INTER_AREA)
+        small = cv2.resize(image, (size, size), interpolation=cv2.INTER_AREA)
         rgb = torch.from_numpy(cv2.cvtColor(small, cv2.COLOR_BGR2RGB))
         x = ((rgb.float() / 255 - mean) / std).permute(2, 0, 1).unsqueeze(0)
         features = []
@@ -48,9 +48,10 @@ def encoder(name):
 
 
 def differences(a, b):
-    blocks = [F.interpolate((x - y).abs(), (GRID, GRID), mode="bilinear", align_corners=False)
+    grid = a[0].shape[-2:]
+    blocks = [F.interpolate((x - y).abs(), grid, mode="bilinear", align_corners=False)
               for x, y in zip(a, b)]
-    return torch.cat(blocks, 1)[0].permute(1, 2, 0).reshape(GRID * GRID, -1)
+    return torch.cat(blocks, 1)[0].permute(1, 2, 0).flatten(0, 1)
 
 
 def classifier(width):
@@ -86,7 +87,7 @@ def train(extract):
 
 @torch.no_grad()
 def predict(head, a, b):
-    scores = head(differences(a, b)).sigmoid().reshape(GRID, GRID).numpy()
+    scores = head(differences(a, b)).sigmoid().reshape(a[0].shape[-2:]).numpy()
     return cv2.resize(scores, (1024, 1024), interpolation=cv2.INTER_LINEAR)[ROI]
 
 
