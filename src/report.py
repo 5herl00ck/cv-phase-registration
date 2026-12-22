@@ -88,7 +88,7 @@ def plot(records):
         ("always", "gradient", "Градиент", "#bf511a", "^", "-"),
         ("selective", "gradient", "Градиент с порогом", "#bf511a", "D", "--"),
     ]
-    for ax, metric, title in zip(axes, ("f1", "fpr"), ("F1, %", "Ложные срабатывания (FPR), %")):
+    for ax, metric, title in zip(axes, ("f1", "fpr"), ("Коэффициент Дайса, %", "Доля ложных срабатываний, %")):
         for mode, feature, label, color, marker, style in styles:
             points = [r[metric] * 100 for r in records if r["mode"] == mode and r["feature"] == feature]
             ax.plot(LEVELS, points, color=color, label=label, marker=marker, linestyle=style,
