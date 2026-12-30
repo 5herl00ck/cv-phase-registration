@@ -49,7 +49,7 @@ def sample(b, coords):
     return cv.remap(b, coords, None, cv.INTER_LINEAR, borderMode=cv.BORDER_REFLECT_101)
 
 
-def points(a, b, algorithm):
+def matches(a, b, algorithm):
     sift = algorithm == "SIFT"
     extractor = cv.SIFT_create(nfeatures=1200) if sift else cv.ORB_create(nfeatures=1200)
     p, x = extractor.detectAndCompute(a, None)
@@ -62,7 +62,17 @@ def points(a, b, algorithm):
         return None
     u = np.float32([p[i.queryIdx].pt for i in good])
     v = np.float32([q[i.trainIdx].pt for i in good])
-    m, keep = cv.estimateAffine2D(u, v, method=cv.RANSAC, ransacReprojThreshold=2)
+    return u, v
+
+
+def fit_points(pair, projective=False):
+    if pair is None:
+        return None
+    u, v = pair
+    if projective:
+        m, keep = cv.findHomography(u, v, cv.RANSAC, 2)
+    else:
+        m, keep = cv.estimateAffine2D(u, v, method=cv.RANSAC, ransacReprojThreshold=2)
     return m if m is not None and keep.sum() >= 6 else None
 
 
@@ -80,7 +90,17 @@ def baseline(a, b, name):
         except cv.error:
             m = None
     else:
-        m = points(a, b, name)
+        m = fit_points(matches(a, b, name))
+    return checked_map(n, m)
+
+
+def checked_map(n, m):
+    base = grid(n)
+    if m is not None and m.shape == (3, 3):
+        coords = cv.perspectiveTransform(base, m)
+        if not np.isfinite(coords).all() or np.max(np.abs(coords-base)) > 40:
+            return base, 'fallback'
+        return coords, 'projective'
     corners = base[::n-1, ::n-1].copy()
     if m is None or not np.isfinite(m).all() or np.max(np.abs(cv.transform(corners, m)-corners)) > 40:
         return base, "fallback"

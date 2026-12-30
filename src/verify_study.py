@@ -5,9 +5,30 @@ from blocks3d import make, GRID, ROOT
 from adaptive import phase, register
 from benchmark import penalty
 from statistics_report import read, counts, dice
+from compare_refinement import synthetic
+from refine import register_refined
+from refinement_report import report
+
+
+def verify_refinement():
+    saved = read('refine_fresh')
+    for i in range(512, 516):
+        expected = [r for r in saved if int(r['scene']) == i]
+        for r, old in zip(synthetic(i), expected, strict=True):
+            assert r['method'] == old['method'] and r['selected'] == old['selected']
+            for key in ('epe', 'ground', 'roof'):
+                np.testing.assert_allclose(r[key], float(old[key]), atol=1e-5)
+            for key in ('tp', 'fp', 'fn'):
+                assert r[key] == int(old[key])
+    flat = np.zeros(GRID.shape[:2], dtype='uint8')
+    mapping, mode = register_refined(flat, flat)
+    assert mode == 'raw' and np.array_equal(mapping, GRID)
+    for row, old in zip(report(), read('refinement'), strict=True):
+        assert {k: str(v) for k, v in row.items()} == old
 
 
 def check():
+    verify_refinement()
     for i in range(128, 132):
         example = make(i)
         with np.load(ROOT/'city3d'/f'{i:04d}.npz') as saved:
@@ -46,7 +67,7 @@ def check():
     adjusted = np.array([[int(r['adj_'+k]) for k in ('tp','fp','fn')] for r in include])
     delta = dice(adjusted)-dice(counts(include))
     assert (len(delta), (delta<0).sum(), (delta<=-1).sum())==(385,120,95)
-    print('Examples, shift sign, fallback, saved scores and historical comparison verified.')
+    print('Examples, shift sign, fallback, refinement, scores and historical comparison verified.')
 
 
 if __name__ == '__main__':
