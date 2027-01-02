@@ -1,6 +1,5 @@
-numpy==2.0.2
-opencv-python-headless==5.1.0.95
-pyarrow==21.0.0
-matplotlib==3.9.4
-torch==2.8.0
-torchvision==0.23.0
+# Tested on CPython 3.13.1 (Windows, CPU)
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+rasterio==1.5.2
+matplotlib==3.11.2

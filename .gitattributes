@@ -1,6 +1,5 @@
 * text=auto
 *.cls text eol=lf
 *.pdf binary
-*.pt binary
 *.png binary
 *.csv text eol=lf
