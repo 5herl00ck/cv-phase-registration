@@ -74,6 +74,27 @@ def examples():
     finish(f,'types')
 
 
+def matches():
+    """Display the input and every retained automatic match for the same scene."""
+    images = pair(126)
+    points = [r for r in read('candidates') if r['scene'] == '126']
+    f, axes = plt.subplots(2, 2, figsize=(4.1, 4.1))
+    for col, (im, date, keys) in enumerate(zip(images, ('20.07.2022', '02.01.2023'), ('xy', 'uv'))):
+        axes[0, col].set_title(date, fontsize=10)
+        for ax in axes[:, col]:
+            ax.imshow(im[:, :, ::-1])
+            ax.set_axis_off()
+        ax = axes[1, col]
+        for idx, point in enumerate(points, 1):
+            x, y = (int(point[k]) for k in keys)
+            ax.plot(x, y, 'o', ms=8, mec='#fff242', mfc='none', mew=1.3, path_effects=stroke)
+            dx, dy = [(-36, -22), (-36, -22), (25, 16), (20, 38), (20, -14)][idx-1]
+            ax.text(x+dx, y+dy, str(idx), color='white', fontsize=9, weight='bold',
+                    ha='center', va='center', path_effects=stroke)
+    f.subplots_adjust(left=0, right=1, top=1, bottom=0, wspace=.02, hspace=.02)
+    finish(f, 'matches')
+
+
 def objects():
     f,axes=plt.subplots(2,4,figsize=(8,4.1))
     for col,i in enumerate([52,101,157,190]):
@@ -171,6 +192,7 @@ def details():
 if __name__ == '__main__':
     plan()
     examples()
+    matches()
     objects()
     vectors()
     chart()
