@@ -1,8 +1,0 @@
-split,raw,shift,affine,local
-city,97,95,179,13
-identity,96,0,0,0
-shift,1,95,0,0
-affine,0,0,96,0
-oblique,0,0,83,13
-levir,25,87,14,2
-side,26,65,68,41
