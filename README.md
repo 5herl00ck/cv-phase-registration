@@ -2,7 +2,7 @@
 
 В. А. Шкарупа и А. А. Парамонов · кафедра инженерной кибернетики НИТУ «МИСиС» · команда 28
 
-[Статья PDF](article.pdf) · [LaTeX](article.tex) · [400 изображений](https://github.com/shkarupavlada/cv-phase-registration/tree/5661cf4fab51d9c6dd0e2843a01117eeac406d59/data/urban/) · [Разметка](gaziantep/) · [Таблица ошибок](gaziantep/summary.csv) · [Парные сравнения](gaziantep/contrasts.csv)
+[Статья PDF](article.pdf) · [LaTeX](article.tex) · [400 изображений](https://github.com/shkarupavlada/gaziantep-worldview2-dataset/tree/main/data/urban/) · [Разметка](gaziantep/) · [Таблица ошибок](gaziantep/summary.csv) · [Парные сравнения](gaziantep/contrasts.csv)
 
 В исследовании использованы **200 пар фрагментов (400 изображений)**, полученных из двух съёмок Газиантепа со спутника WorldView-2. Каждый из 200 непересекающихся участков показан дважды, 20 июля 2022 года и 2 января 2023 года. Номера на рисунках соответствуют полю scene в таблицах.
 
@@ -47,7 +47,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py src/verify_urban.py
 ```
 
-[Скачайте архив с изображениями](https://github.com/shkarupavlada/cv-phase-registration/archive/95cc9759d4118ee7f1142d1d6b8deb57512905ec.zip) и скопируйте из него папку `data/urban` в корень проекта. Проверьте соответствие изображений таблице участков командой `& $py src/verify_urban.py --images`.
+[Скачайте архив с изображениями](https://github.com/shkarupavlada/gaziantep-worldview2-dataset/archive/refs/heads/main.zip) и скопируйте из него папку `data/urban` в корень проекта. Проверьте соответствие изображений таблице участков командой `& $py src/verify_urban.py --images`.
 
 Для повторения расчётов с готовыми PNG начните с `urban_points.py`. Первый скрипт `urban_data.py` нужен только для восстановления фрагментов из четырёх исходных GeoTIFF Maxar общим объёмом около 365 МБ. Повторный расчёт перезаписывает вычисляемые CSV и рисунки. Визуальные метки хранятся отдельно и сохраняются.
 

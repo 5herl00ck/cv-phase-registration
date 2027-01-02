@@ -1,8 +1,8 @@
 # Газиантеп · ключ к данным
 
-[Открыть все 400 изображений](https://github.com/shkarupavlada/cv-phase-registration/tree/5661cf4fab51d9c6dd0e2843a01117eeac406d59/data/urban/) · [Координаты участков](scenes.csv) · [Разметка ориентиров](landmarks.csv)
+[Открыть все 400 изображений](https://github.com/shkarupavlada/gaziantep-worldview2-dataset/tree/main/data/urban/) · [Координаты участков](scenes.csv) · [Разметка ориентиров](landmarks.csv)
 
-Для каждого из 200 участков Газиантепа подготовлены два фрагмента WorldView-2 размером 512 × 512 пикселей. Первые три цифры имени файла соответствуют номеру участка в столбце `scene`. Например, для участка 22 файл [022a.png](https://github.com/shkarupavlada/cv-phase-registration/blob/5661cf4fab51d9c6dd0e2843a01117eeac406d59/data/urban/022a.png) относится к 20 июля 2022 года, а [022b.png](https://github.com/shkarupavlada/cv-phase-registration/blob/5661cf4fab51d9c6dd0e2843a01117eeac406d59/data/urban/022b.png) к 2 января 2023 года. Разметка хранится отдельно от изображений.
+Для каждого из 200 участков Газиантепа подготовлены два фрагмента WorldView-2 размером 512 × 512 пикселей. Первые три цифры имени файла соответствуют номеру участка в столбце `scene`. Например, для участка 22 файл [022a.png](https://github.com/shkarupavlada/gaziantep-worldview2-dataset/blob/main/data/urban/022a.png) относится к 20 июля 2022 года, а [022b.png](https://github.com/shkarupavlada/gaziantep-worldview2-dataset/blob/main/data/urban/022b.png) к 2 января 2023 года. Разметка хранится отдельно от изображений.
 
 © Maxar Intelligence. Исходные данные [Maxar Open Data Program](https://registry.opendata.aws/maxar-open-data/), [лицензия поставщика](https://maxar-opendata.s3.us-west-2.amazonaws.com/LICENSE.TXT) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Снимки обрезаны, уменьшены и использованы для иллюстраций с нанесёнными метками. При повторном использовании указывайте источник, лицензию и изменения.
 
